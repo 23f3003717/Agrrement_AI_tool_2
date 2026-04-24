@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recruitment Vendor Agreement – KPB Supports Solutions</title>
+  <style>
+
+    /* ═══════════════════════════════════════════════════
+       BASE  –  mirrors MS-Word "Normal" style
+       ═══════════════════════════════════════════════════ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "DejaVu Sans", Arial, sans-serif;
+  font-size: 11.5pt;
+  background: #ffffff;
+  line-height: 1.5;
+}
+    /* ── Rupee symbol ─────────────────────────────────────
+       Use a font that ALWAYS has ₹ (U+20B9).
+       Arial / DejaVu Sans / Noto Sans all carry this glyph.
+       wkhtmltopdf and WeasyPrint both ship DejaVu fallback,
+       so &#8377; will render correctly on every platform.
+    ─────────────────────────────────────────────────────── */
+    .rs {
+  font-family: 'RupeeFont', 'DejaVu Sans', Arial, sans-serif; 
+  }
+
+    /* Outer page wrapper – A4 content area */
+    .doc {
+      width:   100%;
+      max-width: 680px;
+      margin:  0 auto;
+      padding: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       LETTERHEAD
+       ═══════════════════════════════════════════════════ */
+    .lh-header {
+      width:          100%;
+      margin-bottom:  20pt;
+      padding:        12pt 0 11pt;
+      text-align:     center;
+    }
+    .lh-address {
+      text-align:   center;
+      font-size:    9pt;
+      font-weight:  bold;
+      padding:      8pt 10pt 0;
+      line-height:  1.35;
+    }
+    .lh-company-name {
+      font-size:      13pt;
+      font-weight:    bold;
+      text-transform: uppercase;
+      letter-spacing: 0.3pt;
+      color:          #0066cc;
+    }
+    .lh-cin {
+      font-size:   9.5pt;
+      font-weight: bold;
+      margin-top:  2pt;
+    }
+    /* Row 2: address */
+    .lh-addr td {
+      text-align:  center;
+      font-size:   9pt;
+      font-weight: bold;
+      padding:     5pt 10pt;
+      line-height: 1.45;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       DOCUMENT TITLE
+       ═══════════════════════════════════════════════════ */
+    .doc-title {
+      text-align:      center;
+      font-size:       13.5pt;
+      font-weight:     bold;
+      text-decoration: underline;
+      text-transform:  uppercase;
+      letter-spacing:  1pt;
+      margin-bottom:   16pt;
+      margin-top:      4pt;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       BODY PARAGRAPHS
+       ═══════════════════════════════════════════════════ */
+    p {
+      margin-bottom:  7pt;
+      text-align:     justify;
+    }
+
+    .center-bold {
+      text-align:  center;
+      font-weight: bold;
+      font-size:   11.5pt;
+      margin:      9pt 0;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION HEADINGS  (1. Scope of Services, etc.)
+       ═══════════════════════════════════════════════════ */
+    .sec-heading {
+      font-size:       11.5pt;
+      font-weight:     bold;
+      text-decoration: underline;
+      margin-top:      13pt;
+      margin-bottom:   5pt;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SUB-HEADINGS inside sections  (T1 – POP Hiring…)
+       ═══════════════════════════════════════════════════ */
+    .sub-heading {
+      font-weight:  bold;
+      font-size:    11.5pt;
+      margin-top:   9pt;
+      margin-bottom: 3pt;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       BULLET LISTS
+       Level-1  •  standard Word bullets
+       Level-2  ◦  indented sub-bullets
+       ═══════════════════════════════════════════════════ */
+    ul.lvl1 {
+      list-style-type: disc;
+      margin-left:     22pt;
+      margin-bottom:   4pt;
+      padding-left:    0;
+    }
+    ul.lvl1 li {
+      margin-bottom: 4pt;
+      text-align:    justify;
+    }
+    ul.lvl2 {
+      list-style-type: circle;
+      margin-left:     20pt;
+      margin-top:      2pt;
+      margin-bottom:   2pt;
+      padding-left:    0;
+    }
+    ul.lvl2 li {
+      margin-bottom: 3pt;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       INLINE HELPERS
+       ═══════════════════════════════════════════════════ */
+    b, strong { font-weight: bold; }
+
+    .note-label {
+      font-weight:     bold;
+      font-style:      italic;
+      text-decoration: underline;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SIGNATURE TABLE  (Section 14)
+       ═══════════════════════════════════════════════════ */
+    table.sig-table {
+      width:           100%;
+      border-collapse: collapse;
+      margin-top:      18pt;
+      font-size:       11pt;
+    }
+    table.sig-table td {
+      border:          1pt solid #000;
+      padding:         10pt 12pt;
+      vertical-align:  top;
+      width:           50%;
+      line-height:     1.9;
+    }
+    .sig-line {
+      display:      inline-block;
+      border-bottom: 1pt solid #000;
+      min-width:    110pt;
+      margin-left:  4pt;
+    }
+    .sig-box {
+      display:      inline-block;
+      border:       1pt solid #000;
+      width:        110pt;
+      height:       32pt;
+    }
+    .sig-img {
+      display:      block;
+      max-width:    140pt;
+      margin:       8pt 0;
+      height:       auto;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       PRINT  –  prevent layout shifts when wkhtmltopdf
+                 renders in "print media" mode
+       ═══════════════════════════════════════════════════ */
+    @media print {
+      body  { font-size: 11.5pt; }
+      .doc  { max-width: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+<div class="doc">
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  LETTERHEAD                                                  ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="lh-header">
+  <div class="lh-company-name">KPB&nbsp;Supports&nbsp;Solutions&nbsp;Private&nbsp;Limited</div>
+  <div class="lh-cin">(CIN:&nbsp;U85500UP2024PTC197796)</div>
+  <div class="lh-address">
+    C/O YADU NATH JHA, MANGTU, COLONY SALARPUR, MAHARISHI NAGAR,<br>
+    GAUTAM BUDDHA NAGAR, NOIDA, UTTAR PRADESH &ndash; 201304
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOCUMENT TITLE                                              ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="doc-title">Recruitment Vendor Agreement</div>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  INTRODUCTION                                                ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<p>
+  This Recruitment Vendor Agreement (&ldquo;Agreement&rdquo;) is made on
+  <strong>{{ agreement_date }}</strong>, between:
+</p>
+
+<p>
+  KPB Supports Solutions, having its registered office at
+  <strong>C/o Yadu Nath Jha, Mangtu Colony, Salarpur, Maharishi Nagar,
+  Gautam Buddha Nagar, Noida, Uttar Pradesh &ndash; 201304</strong>,
+  hereinafter referred to as the &ldquo;Company&rdquo;,
+</p>
+
+<p class="center-bold">AND</p>
+
+<p>
+  <strong>{{ vendor_name }}</strong>, having its registered office at
+  {{ vendor_address }},
+  hereinafter referred to as the &ldquo;Vendor&rdquo;.
+</p>
+
+<p><em>Both parties shall collectively be referred to as the &ldquo;Parties.&rdquo;</em></p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  1. SCOPE OF SERVICES                                        ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">1. Scope of Services</div>
+
+<p>The Vendor agrees to provide recruitment and talent acquisition services including:</p>
+
+<ul class="lvl1">
+  <li>Sourcing and screening candidates</li>
+  <li>Sharing qualified candidate profiles</li>
+  <li>Scheduling interviews</li>
+  <li>Coordinating hiring process</li>
+  <li>Supporting candidate onboard</li>
+</ul>
+
+<p>The Vendor shall submit candidates only against positions formally shared by the Company.</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  2. CANDIDATE SUBMISSION TERMS                               ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">2. Candidate Submission Terms</div>
+
+<ul class="lvl1">
+  <li>All candidate profiles must be shared via official email/ATS/approved channel.</li>
+  <li>
+    Submission of a candidate confirms that:
+    <ul class="lvl2">
+      <li>Candidate consent has been taken.</li>
+      <li>Information shared is accurate.</li>
+    </ul>
+  </li>
+  <li>
+    Ownership of candidate submission remains valid for <strong>90 days</strong>
+    from the date of profile submission.
+  </li>
+</ul>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  3. FEE TERMS                                                ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">3. Fee Terms</div>
+
+<ul class="lvl1">
+  <li>
+    Fee becomes payable only after:
+    <ul class="lvl2">
+      <li>Candidate successfully joins, <strong>AND</strong></li>
+      <li>Completion of agreed joining confirmation period.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>No fee shall be payable for candidates hired without Vendor involvement.</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  4. PAYMENT TERMS                                            ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">4. Payment Terms</div>
+
+<!-- T1 ─────────────────────────────────────────────────────────── -->
+<div class="sub-heading">T1 &ndash; POP Hiring/Intern</div>
+
+<p>
+  <strong>Commercial:</strong>
+  POP <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Indian_Rupee_symbol.svg" width="10">Rs 500 per candidate and 
+  Intern <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Indian_Rupee_symbol.svg" width="10">Rs1500 per candidate
+</p>
+
+<p><strong>Payment Structure:</strong></p>
+<ul class="lvl1">
+  <li>50% payment will be released <strong>within 7 days after candidate joining</strong></li>
+  <li>Remaining 50% payment will be released <strong>after 30 days survival</strong></li>
+</ul>
+
+<p><span class="note-label">Important Note:</span></p>
+<ul class="lvl1">
+  <li>Training period <strong>will not be considered as joining</strong></li>
+  <li>Candidates will undergo <strong>2 days training</strong></li>
+  <li>
+    Official confirmation of joining/on-boarding will be shared via
+    <strong>Email</strong> after training completion
+  </li>
+</ul>
+
+<!-- T2 & T3 ─────────────────────────────────────────────────────── -->
+<div class="sub-heading">T2 &amp; T3 Hiring</div>
+
+<p><strong>Commercial:</strong> 4% of Annual CTC + Applicable Taxes</p>
+
+<p><strong>Terms:</strong></p>
+<ul class="lvl1">
+  <li>Payment Cycle: <strong>60 Days</strong></li>
+  <li>Replacement Policy: <strong>90 Days Replacement</strong></li>
+</ul>
+
+<!-- T4 & Above ──────────────────────────────────────────────────── -->
+<div class="sub-heading">T4 &amp; Above Hiring</div>
+
+<p><strong>Commercial:</strong> 7&ndash;8% of Annual CTC + Applicable Taxes</p>
+
+<p><strong>Terms:</strong></p>
+<ul class="lvl1">
+  <li>Payment Cycle: <strong>60 Days</strong></li>
+  <li>Replacement Policy: <strong>90 Days Replacement</strong></li>
+</ul>
+
+<p>Invoices must be raised only after Company confirmation.</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  5. REPLACEMENT GUARANTEE                                    ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">5. Replacement Guarantee</div>
+
+<ul class="lvl1">
+  <li>
+    Vendor agrees to provide <strong>FREE replacement</strong> if candidate:
+    <ul class="lvl2">
+      <li>Resigns,</li>
+      <li>Absconds,</li>
+      <li>Is terminated due to performance or conduct,</li>
+    </ul>
+    within <strong>90 days</strong> of joining (as agreed).
+  </li>
+  <li>Replacement must be provided within <strong>7 calendar days</strong> of notification.</li>
+  <li>
+    Failure to provide replacement will allow the Company to:
+    <ul class="lvl2">
+      <li>Withhold payment, or</li>
+      <li>Request refund/adjustment against future mandates.</li>
+    </ul>
+  </li>
+</ul>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  6. NON-SOLICITATION CLAUSE                                  ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">6. Non-Solicitation Clause</div>
+
+<p>Vendor shall not:</p>
+<ul class="lvl1">
+  <li>Approach Company employees directly for placement elsewhere</li>
+  <li>Poach employees hired through this engagement</li>
+</ul>
+
+<p>This clause remains valid for <strong>12 months</strong> from candidate joining.</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  7. CONFIDENTIALITY                                          ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">7. Confidentiality</div>
+
+<p>Vendor agrees to maintain strict confidentiality regarding:</p>
+<ul class="lvl1">
+  <li>Company data</li>
+  <li>Hiring plans</li>
+  <li>Client information</li>
+  <li>Salary structures</li>
+  <li>Internal processes</li>
+</ul>
+
+<p>No information may be shared with third parties without written consent.</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  8. CANDIDATE QUALITY & COMPLIANCE                           ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">8. Candidate Quality &amp; Compliance</div>
+
+<p>Vendor confirms that:</p>
+<ul class="lvl1">
+  <li>Background checks are conducted wherever applicable.</li>
+  <li>No fraudulent or misrepresented candidate information will be submitted.</li>
+  <li>Vendor complies with all applicable labor and employment laws.</li>
+</ul>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  9. DUPLICATE PROFILES                                       ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">9. Duplicate Profiles</div>
+
+<p>If the same candidate is received from multiple sources:</p>
+<ul class="lvl1">
+  <li>
+    Candidate ownership will be determined based on
+    <strong>first valid submission with proof</strong>.
+  </li>
+</ul>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  10. TERMINATION OF AGREEMENT                                ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">10. Termination of Agreement</div>
+
+<p>The Company reserves the right to terminate this Agreement:</p>
+<ul class="lvl1">
+  <li>With <strong>7 days</strong> written notice, <strong>OR</strong></li>
+  <li>
+    Immediately in case of:
+    <ul class="lvl2">
+      <li>Misconduct</li>
+      <li>Misrepresentation</li>
+      <li>Breach of agreement terms</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Pending obligations including replacements or refunds shall survive termination.</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  11. LIMITATION OF LIABILITY                                 ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">11. Limitation of Liability</div>
+
+<p>
+  The Vendor acts only as a sourcing partner.
+  Final hiring decisions remain solely with the Company.
+</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  12. GOVERNING LAW                                           ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">12. Governing Law</div>
+
+<p>
+  This Agreement shall be governed by the laws of India, and jurisdiction shall lie
+  in <strong>Allahabad, UP Courts</strong>.
+</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  13. VALIDITY                                                ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">13. Validity</div>
+
+<p>
+  This Agreement shall remain valid for <strong>12 months</strong> from signing date
+  unless renewed mutually.
+</p>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  14. ACCEPTANCE                                              ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div class="sec-heading">14. Acceptance</div>
+
+<p>By signing below, both parties agree to the terms and conditions stated herein.</p>
+
+<!-- SIGNATURE TABLE ──────────────────────────────────────────────── -->
+<table class="sig-table">
+  <tr>
+    <!-- LEFT: KPB (static) -->
+   <td>
+    <strong>For KPB Supports Solutions</strong><br><br>
+    Name: &nbsp;&nbsp;Priyansh Mishra<br>
+    Designation: &nbsp;&nbsp;Director<br><br>
+
+
+    Date: &nbsp;&nbsp;15 April 2026
+  </td>
+
+    <!-- RIGHT: Vendor (dynamic) -->
+    <td>
+      <strong>For Vendor / Consultancy</strong><br><br>
+      Name: &nbsp;&nbsp;<strong>{{ vendor_sign_name if vendor_sign_name else '___________________' }}</strong><br>
+      Designation: &nbsp;&nbsp;{{ vendor_designation if vendor_designation else '______________' }}<br><br>
+      Date: &nbsp;&nbsp;{{ vendor_signature_date if vendor_signature_date else '___________________' }}
+    </td>
+  </tr>
+</table>
+
+
+</div><!-- /.doc -->
+</body>
+</html>
